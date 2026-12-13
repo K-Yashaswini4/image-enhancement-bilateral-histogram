@@ -1,26 +1,19 @@
-# ✨ Image Enhancement: Bilateral Filtering & Histogram Equalization
+# Image Enhancement: Bilateral Filtering and Histogram Equalization
 
-MATLAB implementations of two classic enhancement techniques: an **edge-preserving bilateral filter written from scratch** and a comparison of **global vs. local histogram equalization**.
+MATLAB code for two image enhancement methods. The first is a bilateral filter written without toolbox filtering functions. The second is a comparison of global and local (adaptive) histogram equalization.
 
-> Course assignment · CS 663 (Digital Image Processing), IIT Bombay
+Course assignment, CS 663 (Digital Image Processing), IIT Bombay.
 
----
+## Bilateral filter (`mybilateralfilter.m`, `Q7.m`)
 
-## 1️⃣ Bilateral filter (`mybilateralfilter.m`, `Q7.m`)
+`mybilateralfilter.m` computes each output pixel as a weighted average of its neighbourhood. The weights combine spatial distance (controlled by $\sigma_s$) and intensity difference (controlled by $\sigma_r$), so the filter smooths noise while keeping edges.
 
-- `mybilateralfilter.m`: a from-scratch bilateral filter. Each output pixel is a weighted average of its neighbours, weighted by **spatial distance (σs)** and **intensity difference (σr)**, so edges are preserved while noise is smoothed.
-- `Q7.m`: denoises the *Barbara* and *Kodak* test images corrupted with Gaussian noise (σ = 5 and σ = 10), sweeping (σs, σr) ∈ {(2, 2), (0.1, 0.1), (3, 15)} to show how each parameter trades smoothing for edge preservation.
+`Q7.m` applies the filter to the Barbara and Kodak test images after adding Gaussian noise with $\sigma = 5$ and $\sigma = 10$. It uses three parameter settings, $(\sigma_s, \sigma_r) \in \{(2, 2), (0.1, 0.1), (3, 15)\}$, to show how each parameter shifts the balance between smoothing and edge preservation.
 
-## 2️⃣ Global vs. local histogram equalization (`Q8.m`)
+## Global and local histogram equalization (`Q8.m`)
 
-- **Global** equalization (`histeq`) on two low-contrast images.
-- **Local / adaptive** equalization (`adapthisteq`) with tile grids of **7×7, 31×31, 51×51 and 71×71**.
-- Side-by-side comparison shows how the neighbourhood size controls local detail vs. noise amplification.
+Two low-contrast images are processed with global equalization (`histeq`) and with adaptive equalization (`adapthisteq`), using tile grids of 7 x 7, 31 x 31, 51 x 51 and 71 x 71. Comparing the results side by side shows how the neighbourhood size trades local detail against noise amplification.
 
-## ▶️ Running
+## Running
 
-Place the test images (`barbara256.png`, `kodak24.png`, `LC1.png`, `LC2.jpg`) in the folder and run `Q7.m` or `Q8.m` in MATLAB (Image Processing Toolbox required).
-
-## 🧰 Tech
-
-`MATLAB` · `Image Processing Toolbox`
+Place `barbara256.png`, `kodak24.png`, `LC1.png` and `LC2.jpg` in the working folder and run `Q7.m` or `Q8.m` in MATLAB. The Image Processing Toolbox is required.
